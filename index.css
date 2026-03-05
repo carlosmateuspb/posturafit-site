@@ -1,0 +1,263 @@
+/*
+ * DESIGN PHILOSOPHY: "Wellness Warmth" — Organic Wellness + Editorial Brasileiro
+ * Color: Azul-petróleo (#0F2D4A), Âmbar dourado (#E8A020), Creme (#FAF7F2), Verde-salva (#3D7A5F)
+ * Typography: Fraunces (display serif) + DM Sans (body) + DM Mono (data/accent)
+ * Layout: Split diagonal hero, alternating full-bleed sections, masonry testimonials
+ * Animation: Scroll reveal fade-in, shimmer CTA, counter animations
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Brand Colors — Health & Wellness Palette */
+  --health-green: oklch(0.45 0.12 160);  /* Verde saúde profundo */
+  --health-green-light: oklch(0.65 0.10 160);  /* Verde claro */
+  --health-blue: oklch(0.52 0.10 240);  /* Azul claro médico */
+  --health-blue-light: oklch(0.70 0.08 240);  /* Azul muito claro */
+  --white: oklch(0.98 0.01 80);  /* Branco puro */
+  --white-dark: oklch(0.94 0.02 80);  /* Branco off-white */
+  --gray-dark: oklch(0.35 0.04 240);  /* Cinza escuro */
+  --gray-light: oklch(0.88 0.02 80);  /* Cinza claro */
+  --accent-green: oklch(0.55 0.15 140);  /* Verde accent vibrante */
+  --alert-red: oklch(0.58 0.16 25);  /* Vermelho alerta suave */
+  /* Semantic tokens — Health Palette */
+  --background: oklch(0.98 0.01 80);  /* Branco puro */
+  --foreground: oklch(0.35 0.04 240);  /* Cinza escuro */
+  --card: oklch(1 0 0);  /* Branco */
+  --card-foreground: oklch(0.35 0.04 240);  /* Cinza escuro */
+  --popover: oklch(1 0 0);  /* Branco */
+  --popover-foreground: oklch(0.35 0.04 240);  /* Cinza escuro */
+  --primary: oklch(0.45 0.12 160);  /* Verde saúde */
+  --primary-foreground: oklch(0.98 0.01 80);  /* Branco */
+  --secondary: oklch(0.94 0.02 80);  /* Branco off-white */
+  --secondary-foreground: oklch(0.35 0.04 240);  /* Cinza escuro */
+  --muted: oklch(0.94 0.02 80);  /* Branco off-white */
+  --muted-foreground: oklch(0.55 0.04 240);  /* Cinza médio */
+  --accent: oklch(0.55 0.15 140);  /* Verde accent vibrante */
+  --accent-foreground: oklch(0.98 0.01 80);  /* Branco */
+  --destructive: oklch(0.58 0.16 25);  /* Vermelho alerta suave */
+  --destructive-foreground: oklch(0.98 0.01 80);  /* Branco */
+  --border: oklch(0.88 0.02 80);  /* Cinza claro */
+  --input: oklch(0.88 0.02 80);  /* Cinza claro */
+  --ring: oklch(0.55 0.15 140);  /* Verde accent */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* CTA Shimmer Effect */
+  .btn-cta {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, oklch(0.55 0.15 140), oklch(0.45 0.12 160));
+    color: oklch(0.98 0.01 80);
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px oklch(0.55 0.15 140 / 0.4);
+  }
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Grain texture overlay */
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Diagonal divider */
+  .diagonal-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  }
+  .diagonal-top {
+    clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+    margin-top: -4rem;
+    padding-top: 6rem;
+  }
+
+  /* Pulse ring for CTA */
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 oklch(0.55 0.15 140 / 0.5); }
+    70% { box-shadow: 0 0 0 16px oklch(0.55 0.15 140 / 0); }
+    100% { box-shadow: 0 0 0 0 oklch(0.55 0.15 140 / 0); }
+  }
+
+  /* Stamp animation for ANVISA seal */
+  .stamp-in {
+    animation: stamp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes stamp {
+    0% { transform: scale(1.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* Number counter */
+  .counter-number {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Star rating */
+  .stars {
+    color: oklch(0.55 0.15 140);
+  }
+
+  /* Badge pill */
+  .badge-anvisa {
+    background: linear-gradient(135deg, oklch(0.55 0.15 140), oklch(0.45 0.12 160));
+    color: white;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  /* Strikethrough price */
+  .price-original {
+    text-decoration: line-through;
+    color: oklch(0.55 0.04 240);
+    font-family: var(--font-mono);
+  }
+  .price-current {
+    color: oklch(0.55 0.15 140);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+}
